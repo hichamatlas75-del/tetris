@@ -23,57 +23,78 @@
     <!-- Floating Text Popup (NICE!, GOOD!, EXCELLENT!, AMAZING!, LEVEL UP) -->
     <div id="floating-text" class="floating-text hidden" aria-live="polite"></div>
 
-    <!-- HUD OVERLAY -->
+    <!-- HUD OVERLAY (APK Parity) -->
     <div id="hud-overlay" class="hud-overlay hidden">
       <div class="hud-top-bar">
-        <div class="hud-stat-group">
-          <div class="hud-box">
-            <span class="hud-label">SCORE</span>
-            <span id="hud-score" class="hud-value">000000</span>
+        <div class="hud-left-col">
+          <div class="hud-highscore-line">
+            <span id="hud-highscore-label" class="hud-label">HIGH SCORE - PLAYER 1</span>
+            <span id="hud-highscore" class="hud-highscore-val">000000</span>
           </div>
-          <div class="hud-box">
-            <span class="hud-label">BEST</span>
-            <span id="hud-highscore" class="hud-value">000000</span>
+          <div id="hud-stats-bar" class="hud-stats-bar">
+            <div class="hud-stat-cell">
+              <span class="hud-label">SCORE</span>
+              <span id="hud-score" class="hud-value">0</span>
+            </div>
+            <div class="hud-stat-cell">
+              <span class="hud-label">LEVEL</span>
+              <span id="hud-level" class="hud-value accent">1</span>
+            </div>
+            <div class="hud-stat-cell">
+              <span class="hud-label">LINES</span>
+              <span id="hud-lines" class="hud-value">0</span>
+            </div>
           </div>
-          <div class="hud-box small">
-            <span class="hud-label">LVL</span>
-            <span id="hud-level" class="hud-value accent">1</span>
-          </div>
-          <div class="hud-box small">
-            <span class="hud-label">LINES</span>
-            <span id="hud-lines" class="hud-value">0</span>
-          </div>
+          <div id="hud-ultra-badge" class="ultra-badge hidden">★ ULTRA ★</div>
         </div>
 
-        <div class="hud-actions">
-          <button id="btn-toggle-music" class="icon-btn" title="Musique (M)" aria-label="Activer ou couper la musique">♪</button>
-          <button id="btn-toggle-sfx" class="icon-btn" title="Effets sonores" aria-label="Activer ou couper les effets sonores">🔊</button>
-          <button id="btn-pause" class="icon-btn" title="Pause (P / Esc)" aria-label="Pause">❚❚</button>
+        <div class="hud-right-col">
+          <div class="hud-actions">
+            <button id="btn-toggle-music" class="icon-btn" title="Musique (M)" aria-label="Musique">♪</button>
+            <button id="btn-toggle-sfx" class="icon-btn" title="Effets sonores" aria-label="Effets sonores">🔊</button>
+            <button id="btn-pause" class="icon-btn" title="Pause (P / Esc)" aria-label="Pause">❚❚</button>
+          </div>
+          <div class="hud-side-panels">
+            <div class="side-card" id="hold-card" title="Hold (C / Shift)">
+              <span class="hud-label">HOLD</span>
+              <canvas id="hold-canvas" width="72" height="52"></canvas>
+            </div>
+            <div class="side-card next-card">
+              <span class="hud-label">NEXT</span>
+              <canvas id="next-canvas" width="72" height="156"></canvas>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="hud-side-panels">
-        <div class="side-card" id="hold-card" title="Hold (C / Shift)">
-          <span class="hud-label">HOLD</span>
-          <canvas id="hold-canvas" width="76" height="60"></canvas>
-        </div>
-        <div class="side-card">
-          <span class="hud-label">NEXT</span>
-          <canvas id="next-canvas" width="76" height="170"></canvas>
-        </div>
-      </div>
-
-      <!-- Mobile / Touch Virtual Gamepad -->
+      <!-- Virtual Gamepad (matches APK VirtualGamepadOverlay) -->
       <div id="virtual-gamepad" class="virtual-gamepad">
-        <div class="gamepad-left">
-          <button class="pad-btn" data-action="left" aria-label="Gauche">◀</button>
-          <button class="pad-btn" data-action="down" aria-label="Descendre">▼</button>
-          <button class="pad-btn" data-action="right" aria-label="Droite">▶</button>
+        <div class="gamepad-top-row">
+          <button id="pad-hold-btn" class="circle-pad hold-pad" data-action="hold" aria-label="Hold">
+            <span class="pad-icon">⇄</span>
+            <span class="pad-lbl">HOLD</span>
+          </button>
+          <button class="circle-pad drop-pad" data-action="hardDrop" aria-label="Hard Drop">
+            <span class="pad-icon">⤓</span>
+            <span class="pad-lbl">DROP</span>
+          </button>
         </div>
-        <div class="gamepad-right">
-          <button class="pad-btn small-pad" data-action="hold" aria-label="Hold">HOLD</button>
-          <button class="pad-btn accent-pad" data-action="rotateCW" aria-label="Pivoter">↻</button>
-          <button class="pad-btn drop-pad" data-action="hardDrop" aria-label="Chute rapide">⤓</button>
+        <div class="gamepad-bottom-row">
+          <div class="dpad-group">
+            <button class="dpad-btn" data-action="left" aria-label="Gauche">◀</button>
+            <button class="dpad-btn soft-btn" data-action="down" aria-label="Descendre">▼</button>
+            <button class="dpad-btn" data-action="right" aria-label="Droite">▶</button>
+          </div>
+          <div class="rot-group">
+            <button id="pad-rot-ccw" class="circle-pad rot-b-pad" data-action="rotateCCW" aria-label="Pivoter gauche">
+              <span class="pad-icon">↺</span>
+              <span class="pad-lbl">B</span>
+            </button>
+            <button class="circle-pad rot-a-pad" data-action="rotateCW" aria-label="Pivoter droite">
+              <span class="pad-icon">↻</span>
+              <span class="pad-lbl">A</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -89,14 +110,11 @@
         </div>
 
         <button id="btn-play" class="neon-btn primary-btn">PLAY ARCADE</button>
-
         <button id="btn-install" class="neon-btn install-btn hidden">⬇ INSTALLER L'APP (PWA)</button>
 
         <div class="section-block">
           <div class="section-label">STARTING LEVEL</div>
-          <div class="level-grid" id="level-grid">
-            <!-- Buttons 1..9 generated by JS -->
-          </div>
+          <div class="level-grid" id="level-grid"></div>
           <button id="btn-level-ultra" class="ultra-btn">★ &nbsp; 10 — ULTRA &nbsp; ★</button>
         </div>
 
@@ -112,9 +130,13 @@
         </div>
 
         <div class="settings-row">
+          <button id="btn-opt-music" class="chip-btn">MUSIC: ON</button>
+          <button id="btn-opt-sfx" class="chip-btn">SFX: ON</button>
+          <button id="btn-opt-vibe" class="chip-btn">VIBE: ON</button>
           <button id="btn-opt-mode" class="chip-btn">MODE: MODERN</button>
           <button id="btn-opt-ghost" class="chip-btn">GHOST: ON</button>
           <button id="btn-opt-quality" class="chip-btn">GFX: HIGH</button>
+          <button id="btn-opt-pad" class="chip-btn">PAD: AUTO</button>
         </div>
 
         <div class="controls-hint">
@@ -122,30 +144,42 @@
           <span>↑ / X / Z : Pivoter</span>
           <span>Espace : Drop</span>
           <span>C / Shift : Hold</span>
+          <span>Tap / Swipe : Tactile</span>
         </div>
       </div>
     </div>
 
-    <!-- PAUSE OVERLAY -->
+    <!-- PAUSE OVERLAY (APK Parity) -->
     <div id="pause-overlay" class="overlay-screen hidden">
       <div class="modal-card">
-        <h2 class="modal-title">PAUSED</h2>
+        <div id="pause-ultra-badge" class="ultra-text-badge hidden">★ ULTRA MODE ★</div>
+        <h2 class="modal-title">PAUSE</h2>
+        <div class="settings-row">
+          <button id="btn-pause-music" class="chip-btn">MUSIC: ON</button>
+          <button id="btn-pause-sfx" class="chip-btn">SFX: ON</button>
+          <button id="btn-pause-vibe" class="chip-btn">VIBE: ON</button>
+        </div>
         <button id="btn-resume" class="neon-btn primary-btn">RESUME</button>
         <button id="btn-restart-pause" class="neon-btn">RESTART</button>
         <button id="btn-menu-pause" class="neon-btn danger-btn">MAIN MENU</button>
       </div>
     </div>
 
-    <!-- GAME OVER OVERLAY -->
+    <!-- GAME OVER OVERLAY (APK Parity) -->
     <div id="gameover-overlay" class="overlay-screen hidden">
       <div class="modal-card">
-        <h2 class="modal-title danger-text">GAME OVER</h2>
-        <div class="gameover-stats">
-          <div><span class="hud-label">SCORE</span><strong id="go-score">000000</strong></div>
-          <div><span class="hud-label">HIGH SCORE</span><strong id="go-highscore">000000</strong></div>
-          <div><span class="hud-label">LEVEL</span><strong id="go-level">1</strong></div>
-          <div><span class="hud-label">LINES</span><strong id="go-lines">0</strong></div>
+        <div id="go-ultra-badge" class="ultra-badge hidden">★ ULTRA MODE ★</div>
+        <h2 class="modal-title">GAME OVER</h2>
+        <div id="go-new-highscore" class="new-hs-banner hidden">NEW HIGH SCORE!</div>
+
+        <div class="go-stats-list">
+          <div class="go-row"><span>PLAYER</span><strong id="go-player">PLAYER 1</strong></div>
+          <div class="go-row"><span>FINAL SCORE</span><strong id="go-score" class="col-b1">0</strong></div>
+          <div class="go-row"><span>LEVEL</span><strong id="go-level" class="col-neon">1</strong></div>
+          <div class="go-row"><span>LINES</span><strong id="go-lines" class="col-b2">0</strong></div>
+          <div id="go-ultra-bonus" class="go-row hidden"><span>BONUS ×1.5</span><strong class="col-gold">ACTIVE</strong></div>
         </div>
+
         <button id="btn-retry" class="neon-btn primary-btn">PLAY AGAIN</button>
         <button id="btn-menu-go" class="neon-btn">MAIN MENU</button>
       </div>
